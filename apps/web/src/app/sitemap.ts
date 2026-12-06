@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/developer-tools"), lastModified: now, changeFrequency: "weekly", priority: 0.85 },
     { url: absoluteUrl("/ilovepdf-alternative"), lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: absoluteUrl("/smallpdf-alternative"), lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: absoluteUrl("/ezy-os"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/blog"), lastModified: now, changeFrequency: "weekly", priority: 0.6 },
     { url: absoluteUrl("/about"), lastModified: now, changeFrequency: "yearly", priority: 0.4 },
   ];

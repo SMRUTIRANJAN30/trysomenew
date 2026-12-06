@@ -100,45 +100,23 @@ export default function HomeClient() {
 
   return (
     <div className="w-full text-left">
-      {/* 0. EZY OS BANNER (first thing on the page) */}
-      <section className="border-b border-[var(--line)] bg-[#1f2329] text-white">
-        <div className="max-w-[1180px] mx-auto px-4 sm:px-6 md:px-8 py-5 sm:py-6 flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
-          <div className="flex items-center gap-3 shrink-0">
-            <div className="w-11 h-11 rounded-[8px] bg-[#5294e2] flex items-center justify-center">
-              <Monitor className="w-6 h-6 text-white" />
-            </div>
-            <span className="text-[11px] font-semibold uppercase tracking-wider px-2 py-1 rounded bg-white/10 text-[#9cc4f2]">
-              New · Our own Linux
-            </span>
-          </div>
-          <div className="flex-1 min-w-0">
-            <p className="text-lg sm:text-xl font-semibold leading-snug">
-              Use our Linux now: <span className="text-[#9cc4f2]">eZy OS</span> is free, easy, private and secure.
-            </p>
-            <p className="text-sm text-white/70 mt-1">
-              Built on Debian 13, with eZy Browser, eZy Center and daily security updates. Try it from a USB stick
-              or a virtual machine.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <a
-              href="https://github.com/SMRUTIRANJAN30/ezy-os/releases/latest"
-              className="btn-terracotta text-sm"
-              rel="noopener"
-            >
-              <Download className="w-4 h-4 mr-1" />
-              <span>Download eZy OS</span>
-            </a>
-            <a
-              href="#ezy-os"
-              className="text-sm font-semibold text-[#9cc4f2] hover:underline flex items-center gap-1"
-            >
-              <span>Learn more</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
-          </div>
-        </div>
-      </section>
+      {/* 0. ANNOUNCEMENT: eZy OS (slim line in the site's own colours) */}
+      <div className="border-b border-[var(--line)] bg-[var(--pine-tint)]">
+        <Link
+          href="/ezy-os"
+          className="max-w-[1180px] mx-auto px-4 sm:px-6 md:px-8 h-11 flex items-center justify-center gap-2 text-sm text-[var(--ink)] group"
+        >
+          <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[var(--pine)] text-[var(--paper)]">
+            New
+          </span>
+          <span className="truncate">
+            <strong className="font-semibold">eZy OS</strong>
+            <span className="hidden sm:inline">, our free Linux desktop, is here.</span>
+            <span className="text-[var(--pine)] font-semibold ml-1.5 group-hover:underline">Use it now</span>
+          </span>
+          <ArrowRight className="w-4 h-4 text-[var(--pine)] shrink-0 transition-transform group-hover:translate-x-0.5" />
+        </Link>
+      </div>
 
       {/* 1. HERO SECTION (Left-Aligned + Tool Preview Mock) */}
       <section className="py-12 sm:py-16 md:py-20 border-b border-[var(--line)]">
@@ -378,14 +356,13 @@ export default function HomeClient() {
                   <Download className="w-4 h-4 mr-1" />
                   <span>Download eZy OS</span>
                 </a>
-                <a
-                  href="https://github.com/SMRUTIRANJAN30/ezy-os#readme"
+                <Link
+                  href="/ezy-os"
                   className="text-sm font-semibold text-[var(--pine)] hover:underline flex items-center gap-1"
-                  rel="noopener"
                 >
-                  <span>Details and install guide</span>
+                  <span>See eZy OS</span>
                   <ArrowRight className="w-4 h-4" />
-                </a>
+                </Link>
               </div>
               <p className="text-[11px] text-[var(--muted)]">
                 64-bit PC · 2 GB RAM (4 GB recommended) · 20 GB disk · UEFI or BIOS. Free, MIT licence for
@@ -393,32 +370,18 @@ export default function HomeClient() {
               </p>
             </div>
 
-            {/* Right: simple picture of the eZy OS desktop (dark theme, bottom taskbar) */}
-            <div className="lg:col-span-5" aria-hidden="true">
-              <div className="rounded-[8px] overflow-hidden border border-[var(--line)] bg-[#1f2329] shadow-xs">
-                <div className="h-44 sm:h-52 relative bg-[radial-gradient(circle_at_30%_30%,#2e5b8a_0%,#1f2329_70%)]">
-                  <div className="absolute left-4 top-4 space-y-3">
-                    {["eZy Browser", "eZy Center", "Install eZy OS"].map((name) => (
-                      <div key={name} className="flex flex-col items-center w-16 text-center">
-                        <div className="w-9 h-9 rounded-[6px] bg-white/15 border border-white/20" />
-                        <span className="text-[9px] text-white/85 mt-1 leading-tight">{name}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="absolute right-6 bottom-6 text-right">
-                    <div className="text-white font-semibold text-lg">eZy OS</div>
-                    <div className="text-white/70 text-[11px]">Easy · Private · Secure</div>
-                  </div>
-                </div>
-                <div className="h-9 bg-[#2b2f36] border-t border-white/10 flex items-center gap-2 px-2">
-                  <div className="h-6 px-2 rounded-[4px] bg-[#5294e2] text-white text-[10px] font-semibold flex items-center">
-                    eZy
-                  </div>
-                  <div className="h-6 w-20 rounded-[4px] bg-white/10" />
-                  <div className="h-6 w-16 rounded-[4px] bg-white/5" />
-                  <div className="ml-auto text-[10px] text-white/80 font-mono pr-1">12:00</div>
-                </div>
-              </div>
+            {/* Right: real screenshot of the eZy OS desktop */}
+            <div className="lg:col-span-5">
+              <Link href="/ezy-os" aria-label="See eZy OS">
+                <img
+                  src="/ezy-os/desktop-800.webp"
+                  width={800}
+                  height={500}
+                  loading="lazy"
+                  alt="The eZy OS desktop in the dark theme with the taskbar at the bottom"
+                  className="w-full h-auto rounded-[8px] border border-[var(--line)] shadow-xs"
+                />
+              </Link>
             </div>
           </div>
         </div>

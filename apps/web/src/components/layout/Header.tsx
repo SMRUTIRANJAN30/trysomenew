@@ -12,6 +12,7 @@ import {
   Radio,
   User,
   Download,
+  Monitor,
 } from "lucide-react";
 import { Logo } from "@/components/common/Logo";
 import { MegaMenu } from "./MegaMenu";
@@ -110,6 +111,19 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
               <span>Beam</span>
             </Link>
 
+            {/* eZy OS Link */}
+            <Link
+              href="/ezy-os"
+              className={`hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-semibold rounded-[6px] transition-colors ${
+                pathname === "/ezy-os"
+                  ? "text-[var(--pine)] bg-[var(--pine-tint)]"
+                  : "text-[var(--ink)] hover:bg-[var(--sunken)] hover:text-[var(--pine)]"
+              }`}
+            >
+              <Monitor className="w-4 h-4 text-[var(--pine)]" />
+              <span>eZy OS</span>
+            </Link>
+
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
@@ -173,6 +187,14 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
               className="flex items-center justify-between px-3 py-2 text-sm font-medium rounded-[6px] hover:bg-[var(--sunken)] text-[var(--ink)]"
             >
               <span>Beam Live Sync</span>
+              <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-[var(--warning-tint)] text-[var(--warning)]">New</span>
+            </Link>
+            <Link
+              href="/ezy-os"
+              onClick={() => setMobileDrawerOpen(false)}
+              className="flex items-center justify-between px-3 py-2 text-sm font-medium rounded-[6px] hover:bg-[var(--sunken)] text-[var(--ink)]"
+            >
+              <span>eZy OS (our free Linux)</span>
               <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-[var(--warning-tint)] text-[var(--warning)]">New</span>
             </Link>
             <Link

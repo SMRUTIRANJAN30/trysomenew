@@ -120,6 +120,12 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/ezy-os" className="hover:text-[var(--pine)] transition-colors flex items-center gap-1.5">
+                  <span>eZy OS (free Linux)</span>
+                  <span className="text-[9px] px-1.5 py-0.2 rounded bg-[var(--pine-tint)] text-[var(--pine)] font-bold">New</span>
+                </Link>
+              </li>
+              <li>
                 <Link href="/dashboard" className="hover:text-[var(--pine)] transition-colors">
                   Workspace Dashboard
                 </Link>
