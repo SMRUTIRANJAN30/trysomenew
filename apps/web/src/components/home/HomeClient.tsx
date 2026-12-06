@@ -33,7 +33,7 @@ export default function HomeClient() {
     { label: "Image OCR", href: "/ocr/image" },
     { label: "Invoice Generator", href: "/business/invoice" },
     { label: "Resize Image", href: "/image/resize" },
-    { label: "Phone â†” PC Beam", href: "/beam" },
+    { label: "Phone ↔ PC Beam", href: "/beam" },
   ];
 
   const mostUsedTools = TOOLS_CONFIG.slice(0, 8);
@@ -100,6 +100,46 @@ export default function HomeClient() {
 
   return (
     <div className="w-full text-left">
+      {/* 0. EZY OS BANNER (first thing on the page) */}
+      <section className="border-b border-[var(--line)] bg-[#1f2329] text-white">
+        <div className="max-w-[1180px] mx-auto px-4 sm:px-6 md:px-8 py-5 sm:py-6 flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
+          <div className="flex items-center gap-3 shrink-0">
+            <div className="w-11 h-11 rounded-[8px] bg-[#5294e2] flex items-center justify-center">
+              <Monitor className="w-6 h-6 text-white" />
+            </div>
+            <span className="text-[11px] font-semibold uppercase tracking-wider px-2 py-1 rounded bg-white/10 text-[#9cc4f2]">
+              New · Our own Linux
+            </span>
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="text-lg sm:text-xl font-semibold leading-snug">
+              Use our Linux now: <span className="text-[#9cc4f2]">eZy OS</span> is free, easy, private and secure.
+            </p>
+            <p className="text-sm text-white/70 mt-1">
+              Built on Debian 13, with eZy Browser, eZy Center and daily security updates. Try it from a USB stick
+              or a virtual machine.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <a
+              href="https://github.com/SMRUTIRANJAN30/ezy-os/releases/latest"
+              className="btn-terracotta text-sm"
+              rel="noopener"
+            >
+              <Download className="w-4 h-4 mr-1" />
+              <span>Download eZy OS</span>
+            </a>
+            <a
+              href="#ezy-os"
+              className="text-sm font-semibold text-[#9cc4f2] hover:underline flex items-center gap-1"
+            >
+              <span>Learn more</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* 1. HERO SECTION (Left-Aligned + Tool Preview Mock) */}
       <section className="py-12 sm:py-16 md:py-20 border-b border-[var(--line)]">
         <div className="max-w-[1180px] mx-auto px-4 sm:px-6 md:px-8">
@@ -309,7 +349,7 @@ export default function HomeClient() {
             <div className="lg:col-span-7 space-y-4">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-[var(--pine-tint)] text-[var(--pine)] text-xs font-semibold">
                 <Monitor className="w-3.5 h-3.5 text-[var(--terracotta)]" />
-                <span>Also from us Â· Free operating system</span>
+                <span>Also from us · Free operating system</span>
               </div>
 
               <h2 className="text-2xl sm:text-3xl font-semibold">eZy OS: easy, private and secure</h2>
@@ -348,7 +388,7 @@ export default function HomeClient() {
                 </a>
               </div>
               <p className="text-[11px] text-[var(--muted)]">
-                64-bit PC Â· 2 GB RAM (4 GB recommended) Â· 20 GB disk Â· UEFI or BIOS. Free, MIT licence for
+                64-bit PC · 2 GB RAM (4 GB recommended) · 20 GB disk · UEFI or BIOS. Free, MIT licence for
                 eZy's own files. Not affiliated with Debian.
               </p>
             </div>
@@ -367,7 +407,7 @@ export default function HomeClient() {
                   </div>
                   <div className="absolute right-6 bottom-6 text-right">
                     <div className="text-white font-semibold text-lg">eZy OS</div>
-                    <div className="text-white/70 text-[11px]">Easy Â· Private Â· Secure</div>
+                    <div className="text-white/70 text-[11px]">Easy · Private · Secure</div>
                   </div>
                 </div>
                 <div className="h-9 bg-[#2b2f36] border-t border-white/10 flex items-center gap-2 px-2">
