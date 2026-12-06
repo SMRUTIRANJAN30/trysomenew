@@ -12,6 +12,8 @@ import {
   QrCode,
   ShieldCheck,
   Check,
+  Monitor,
+  Download,
 } from "lucide-react";
 import { TOOLS_CONFIG, CATEGORY_NAMES, CATEGORY_TINTS, ToolCategory } from "@/config/tools";
 import { ToolCard } from "@/components/common/ToolCard";
@@ -31,7 +33,7 @@ export default function HomeClient() {
     { label: "Image OCR", href: "/ocr/image" },
     { label: "Invoice Generator", href: "/business/invoice" },
     { label: "Resize Image", href: "/image/resize" },
-    { label: "Phone ↔ PC Beam", href: "/beam" },
+    { label: "Phone â†” PC Beam", href: "/beam" },
   ];
 
   const mostUsedTools = TOOLS_CONFIG.slice(0, 8);
@@ -59,6 +61,13 @@ export default function HomeClient() {
       title: "Instant Phone & PC Device Pairing",
       desc: "Beam signature feature connects phone camera, tablet, and laptop clipboard seamlessly with end-to-end encryption.",
     },
+  ];
+
+  const ezyPoints = [
+    "Built on Debian 13, security updates every day",
+    "eZy Browser: HTTPS-only, no telemetry, third-party cookies blocked",
+    "Firewall, AppArmor and optional disk encryption",
+    "App store, Timeshift backups, dual boot with Windows",
   ];
 
   const faqs = [
@@ -285,6 +294,91 @@ export default function HomeClient() {
               <p className="text-[11px] text-[var(--muted)]">
                 End-to-end encrypted with Web Crypto AES-GCM. Auto-expires in 10 minutes.
               </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4b. EZY OS (our free operating system) */}
+      <section
+        id="ezy-os"
+        className="py-14 sm:py-16 max-w-[1180px] mx-auto px-4 sm:px-6 md:px-8 border-b border-[var(--line)]"
+      >
+        <div className="bg-[var(--surface)] border border-[var(--line)] rounded-[8px] p-6 sm:p-8 md:p-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-[var(--pine-tint)] text-[var(--pine)] text-xs font-semibold">
+                <Monitor className="w-3.5 h-3.5 text-[var(--terracotta)]" />
+                <span>Also from us Â· Free operating system</span>
+              </div>
+
+              <h2 className="text-2xl sm:text-3xl font-semibold">eZy OS: easy, private and secure</h2>
+
+              <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
+                A free desktop operating system built on Debian 13, with its own eZy Browser, eZy Center
+                and automatic security updates. Try it from a USB stick or a virtual machine, then install
+                it next to Windows or on its own.
+              </p>
+
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-[var(--ink)]">
+                {ezyPoints.map((point) => (
+                  <li key={point} className="flex items-start gap-2">
+                    <Check className="w-4 h-4 mt-0.5 shrink-0 text-[var(--pine)]" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <a
+                  href="https://github.com/SMRUTIRANJAN30/ezy-os/releases/latest"
+                  className="btn-terracotta text-sm"
+                  rel="noopener"
+                >
+                  <Download className="w-4 h-4 mr-1" />
+                  <span>Download eZy OS</span>
+                </a>
+                <a
+                  href="https://github.com/SMRUTIRANJAN30/ezy-os#readme"
+                  className="text-sm font-semibold text-[var(--pine)] hover:underline flex items-center gap-1"
+                  rel="noopener"
+                >
+                  <span>Details and install guide</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              </div>
+              <p className="text-[11px] text-[var(--muted)]">
+                64-bit PC Â· 2 GB RAM (4 GB recommended) Â· 20 GB disk Â· UEFI or BIOS. Free, MIT licence for
+                eZy's own files. Not affiliated with Debian.
+              </p>
+            </div>
+
+            {/* Right: simple picture of the eZy OS desktop (dark theme, bottom taskbar) */}
+            <div className="lg:col-span-5" aria-hidden="true">
+              <div className="rounded-[8px] overflow-hidden border border-[var(--line)] bg-[#1f2329] shadow-xs">
+                <div className="h-44 sm:h-52 relative bg-[radial-gradient(circle_at_30%_30%,#2e5b8a_0%,#1f2329_70%)]">
+                  <div className="absolute left-4 top-4 space-y-3">
+                    {["eZy Browser", "eZy Center", "Install eZy OS"].map((name) => (
+                      <div key={name} className="flex flex-col items-center w-16 text-center">
+                        <div className="w-9 h-9 rounded-[6px] bg-white/15 border border-white/20" />
+                        <span className="text-[9px] text-white/85 mt-1 leading-tight">{name}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="absolute right-6 bottom-6 text-right">
+                    <div className="text-white font-semibold text-lg">eZy OS</div>
+                    <div className="text-white/70 text-[11px]">Easy Â· Private Â· Secure</div>
+                  </div>
+                </div>
+                <div className="h-9 bg-[#2b2f36] border-t border-white/10 flex items-center gap-2 px-2">
+                  <div className="h-6 px-2 rounded-[4px] bg-[#5294e2] text-white text-[10px] font-semibold flex items-center">
+                    eZy
+                  </div>
+                  <div className="h-6 w-20 rounded-[4px] bg-white/10" />
+                  <div className="h-6 w-16 rounded-[4px] bg-white/5" />
+                  <div className="ml-auto text-[10px] text-white/80 font-mono pr-1">12:00</div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
